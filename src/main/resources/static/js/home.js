@@ -1,6 +1,6 @@
 'use strict';
 
-const url = 'http://localhost:8080/';
+const url = 'http://57.183.6.66:8080/';
 const cityCode = document.getElementById('cityCode');
 const searchBut = document.getElementById('searchBut');
 const title = document.getElementById('title');
@@ -25,22 +25,33 @@ for(const [key, {name, code}] of Object.entries(cities)) {
 }
 
 searchBut.addEventListener('click', ()=>{
-    console.log(cityCode.value)
     fetch(url + 'getWeatherInfo', {
         method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
         body: JSON.stringify({
             code: cityCode.value
         })
-    }).then((response) => {
-        response.text().then((response) => {
-            const weatherInfo = JSON.parse(response);
-            title.textContent = weatherInfo.title;
-            today.textContent = weatherInfo.today
-                + '(' + weatherInfo.todayDate + ')'
-                + ' →' + weatherInfo.todayTelop ;
-            tomorrow.textContent = weatherInfo.tomorrow
-                + ' →' + weatherInfo.tomorrowTelop;
-            description.textContent = weatherInfo.description;
-        });
+    })
+    .then(response => response.json())
+    .then(weatherInfo => {
+
+        title.textContent = weatherInfo.title;
+
+        today.textContent =
+            weatherInfo.today
+            + '(' + weatherInfo.todayDate + ')'
+            + ' → ' + weatherInfo.todayTelop;
+
+        tomorrow.textContent =
+            weatherInfo.tomorrow
+            + ' → ' + weatherInfo.tomorrowTelop;
+
+        description.textContent = weatherInfo.description;
+
+    })
+    .catch(error => {
+        console.error('API Error:', error);
     });
 });
