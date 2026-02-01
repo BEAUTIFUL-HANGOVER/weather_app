@@ -1,6 +1,6 @@
 'use strict';
 
-const url = 'http://57.183.6.66:8080/';
+//const url = 'http://54.168.253.220:8080/';
 const cityCode = document.getElementById('cityCode');
 const searchBut = document.getElementById('searchBut');
 const title = document.getElementById('title');
@@ -25,7 +25,7 @@ for(const [key, {name, code}] of Object.entries(cities)) {
 }
 
 searchBut.addEventListener('click', ()=>{
-    fetch(url + 'getWeatherInfo', {
+    fetch('/getWeatherInfo', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'

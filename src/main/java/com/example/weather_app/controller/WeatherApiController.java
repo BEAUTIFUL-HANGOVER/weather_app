@@ -32,12 +32,12 @@ public class WeatherApiController {
             JsonNode root = mapper.readTree(response.body());
 
             weatherInfo.put("title", root.get("title").asText());
-weatherInfo.put("todayDate", root.get("forecasts").get(0).get("date").asText());
-weatherInfo.put("today", root.get("forecasts").get(0).get("dateLabel").asText());
-weatherInfo.put("todayTelop", root.get("forecasts").get(0).get("telop").asText());
-weatherInfo.put("tomorrow", root.get("forecasts").get(1).get("dateLabel").asText());
-weatherInfo.put("tomorrowTelop", root.get("forecasts").get(1).get("telop").asText());
-weatherInfo.put("description", root.get("description").get("bodyText").asText());
+            weatherInfo.put("todayDate", root.get("forecasts").get(0).get("date").asText());
+            weatherInfo.put("today", root.get("forecasts").get(0).get("dateLabel").asText());
+            weatherInfo.put("todayTelop", root.get("forecasts").get(0).get("telop").asText());
+            weatherInfo.put("tomorrow", root.get("forecasts").get(1).get("dateLabel").asText());
+            weatherInfo.put("tomorrowTelop", root.get("forecasts").get(1).get("telop").asText());
+            weatherInfo.put("description", root.get("description").get("bodyText").asText());
 
         } catch(Exception e) {
             e.printStackTrace();
