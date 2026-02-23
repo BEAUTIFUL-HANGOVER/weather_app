@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16
+    container_name: kinjo-postgres
+    environment:
+      POSTGRES_DB: kinjo
+      POSTGRES_USER: kinjo
+      POSTGRES_PASSWORD: kinjo_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - kinjo_pgdata:/var/lib/postgresql/data
+
+volumes:
+  kinjo_pgdata:
+
